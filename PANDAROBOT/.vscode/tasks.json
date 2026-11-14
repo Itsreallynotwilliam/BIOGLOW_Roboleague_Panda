@@ -1,0 +1,21 @@
+
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Pybricks",
+      "type": "process",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\pybricksdev.exe",
+      "args": [
+        "run",
+        "ble",
+        "${workspaceFolder}\\main.py"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
