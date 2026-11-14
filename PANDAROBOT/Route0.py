@@ -22,6 +22,7 @@ drive_straight_pid(150)
 # await multitask(
 #     drive_straight_pid(150)
 #     left_attach_motor.run_angle(150,135))
+run_attachment_until_stall(left_attach_motor,200)
 drive_straight_pid(-500,900)
 # left_attach_motor.run_angle(150,-200)
 # wait(200)
