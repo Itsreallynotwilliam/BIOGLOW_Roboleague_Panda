@@ -61,10 +61,10 @@ left_attach_motor.run_angle(150,-17)
 robot.turn(30)
 robot.straight(180)
 # robot.turn(15) #just changed from 25
-robot.turn(-12)
+robot.turn(-20)
 
 robot.straight(50)
-left_attach_motor.run_angle(150,200)
+left_attach_motor.run_angle(150,167)
 
 
 # robot.straight(110)
@@ -74,7 +74,7 @@ left_attach_motor.run_angle(50,-100)#does seed (comes back up)
 robot.turn(-67)
 robot.straight(400)
 
-robot.turn(35)
+robot.turn(15)
 
 robot.settings(
     straight_speed = 200,
@@ -83,7 +83,7 @@ robot.settings(
     turn_rate=300,
 )
 
-robot.straight(240)
+robot.straight(300)
 robot.settings(
     straight_speed = 400,
     straight_acceleration=400,
@@ -94,13 +94,15 @@ robot.settings(
 robot.straight(-67)
 robot.turn(50)
 right_attach_motor.run_angle(150,-200)
-robot.turn(40)
+robot.turn(67)
 robot.straight(-67)
 right_attach_motor.run_angle(150,40)
 robot.straight(150)
 robot.straight(-167)
 right_attach_motor.run_angle(150,100)
-robot.turn(-45)
-robot.straight(350)
-robot.turn(40)
+# robot.turn(-45)
+# robot.straight(200)
+robot.turn(-30)
+robot.straight(500)
+robot.turn(20)
 robot.straight(670)

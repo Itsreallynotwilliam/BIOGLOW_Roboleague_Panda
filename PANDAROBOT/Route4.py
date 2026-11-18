@@ -5,8 +5,6 @@ def run_attachment_until_stall(motor,speed):
     motor.run(speed)
     while not motor.stalled():
         wait(10)
-
-
     motor.stop()
 
 # ------------------- MAIN PROGRAM -------------------
