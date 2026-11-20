@@ -1,23 +1,31 @@
 from robot_config import *
 from robot_PID import *
 
-drive_straight_pid(200,200)
-# robot.straight(200)
-robot.turn(40)
-drive_straight_pid(290,200)
-# robot.straight(290)
-robot.turn(20)  
-left_attach_motor.run_angle(400,50)
-drive_straight_pid(310,250)
-# robot.straight(300)
-robot.turn(-50)
-robot.straight(150)
-left_attach_motor.run_angle(400,-3000)                         #still in testing
-left_attach_motor.run_angle(400,100)
+def run_attachment_until_stall(motor,speed):
+    motor.run(speed)
+    while not motor.stalled():
+        wait(10)
 
-left_attach_motor.run_angle(400,1000)
-drive_straight_pid(-150,200)
-# robot.straight(-150)
-robot.turn(30)
-drive_straight_pid(-600,900)
-# robot.straight(-400)
+
+    motor.stop()
+
+drive_straight_pid(40)
+robot.turn(43)
+drive_straight_pid(390)
+right_attach_motor.run_angle(150, 60)
+robot.straight(-600)
+
+# drive_straight_pid(-500,600)
+
+print("Voltage (mV):", hub.battery.voltage())
+
+# -----------NO PID-----------------
+# robot.straight(40)
+# robot.turn(37)
+# robot.straight(400)
+# right_attach_motor.run_angle(150, 55)
+# robot.straight(-1000)
+
+# move backwards (maybe keep lifting)
+
+#hello

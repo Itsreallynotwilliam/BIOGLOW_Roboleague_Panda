@@ -1,7 +1,7 @@
 from robot_config import *
+from pybricks.tools import wait
 
-
-def drive_straight_pid(distance, speed=200):
+async def drive_straight_pid(distance, speed=200):
     """Drive a signed distance in mm while correcting gyro heading."""
     if distance == 0:
         return
@@ -24,12 +24,19 @@ def drive_straight_pid(distance, speed=200):
         while abs(robot.distance()) < target:
             heading = hub.imu.heading()
             error = -heading
+
             integral += error * dt
             derivative = (error - last_error) / dt
+
             correction = kp * error + ki * integral + kd * derivative
             correction = max(-100, min(100, correction))
+
             robot.drive(direction * abs(speed), correction)
+
             last_error = error
-            wait(10)
+
+            # Allow other tasks to run
+            await wait(10)
+
     finally:
         robot.stop()
