@@ -1,9 +1,11 @@
 from robot_config import *
 from robot_PID import *
-from whiteout_code import *
+from robot_util import *
 
+
+# Pushing the red thing to raise the drone
 whiteout(500)
-robot.straight(310)
+robot.straight(470)
 # add code to stall
 robot.straight(-50)
 robot.straight(30)
@@ -46,6 +48,7 @@ robot.straight(-167)
 # robot.turn(7)
 # robot.straight(150)
 
+#The buckwheat and going to R base
 robot.straight(300)
 robot.turn(60)
 # robot.turn(20)

@@ -1,6 +1,8 @@
 from robot_config import *
 from robot_PID import *
+from robot_util import *
 
+# Flip up vine
 drive_straight_pid(200,200)
 # robot.straight(200)
 robot.turn(40)
@@ -12,6 +14,7 @@ drive_straight_pid(310,250)
 # robot.straight(300)
 robot.turn(-50)
 robot.straight(150)
+# Katydid leaf
 left_attach_motor.run_angle(400,-3000)                         #still in testing
 left_attach_motor.run_angle(400,100)
 

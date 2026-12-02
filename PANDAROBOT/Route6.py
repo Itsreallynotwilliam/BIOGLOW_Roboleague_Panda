@@ -1,18 +1,17 @@
 from robot_config import *
 from robot_PID import *
+from robot_util import *
 
-def run_attachment_until_stall(motor,speed):
-    motor.run(speed)
-    while not motor.stalled():
-        wait(10)
-    motor.stop()
+
+
 
 # ------------------- MAIN PROGRAM -------------------
 
 
 # drive_straight_pid(500, 200)
+whiteout(250)
+robot.straight(-85)
 left_attach_motor.run_angle(200,100)
-robot.straight(288)
 robot.turn(-10)
 left_attach_motor.run_angle(400,74) #ports or off -45 its up and 45 is down mr william pls fix it
 robot.straight(-14)

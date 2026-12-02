@@ -1,15 +1,12 @@
 from robot_config import *
 from robot_PID import *
+from robot_util import *
 
 
-def run_attachment_until_stall(motor,speed):
-    motor.run(speed)
-    while not motor.stalled():
-        wait(10)
 
 
-    motor.stop()
 
+# Flipping the flag
 drive_straight_pid(420,200)
 # robot.straight(420)
 # run_attachment_until_stall(left_attach_motor,200)

@@ -1,15 +1,9 @@
 from robot_config import *
 from robot_PID import *
-
-def run_attachment_until_stall(motor,speed):
-    motor.run(speed)
-    while not motor.stalled():
-        wait(10)
+from robot_util import *
 
 
-    motor.stop()
-
-
+# Tree
 robot.straight(320)
 robot.turn(40)
 robot.straight(460)
