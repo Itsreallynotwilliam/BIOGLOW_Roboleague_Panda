@@ -6,9 +6,9 @@ from robot_util import *
 
 
 # Grabbing the seed
-drive_straight_pid(40)
+run_task(drive_straight_pid(40))
 robot.turn(43)
-drive_straight_pid(390)
+run_task(drive_straight_pid(390))
 right_attach_motor.run_angle(150, 60)
 robot.straight(-600)
 
@@ -25,4 +25,4 @@ print("Voltage (mV):", hub.battery.voltage())
 
 # move backwards (maybe keep lifting)
 
-#hello
+#hello #hello

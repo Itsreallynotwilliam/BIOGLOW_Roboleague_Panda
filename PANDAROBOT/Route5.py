@@ -5,7 +5,10 @@ from robot_util import *
 
 # Pushing the red thing to raise the drone
 whiteout(500)
+# run_task( mtk(robot.straight(470),right_attach_motor.run_angle(100, 100) ) )
 robot.straight(470)
+# run_attachment_until_stall(right_attach_motor,360)
+
 # add code to stall
 robot.straight(-50)
 robot.straight(30)
@@ -89,6 +92,9 @@ robot.settings(
 )
 
 robot.straight(300)
+# whiteout(200)
+
+
 robot.settings(
     straight_speed = 400,
     straight_acceleration=400,
@@ -98,16 +104,17 @@ robot.settings(
 
 robot.straight(-67)
 robot.turn(50)
-right_attach_motor.run_angle(150,-200)
-robot.turn(67)
+right_attach_motor.run_angle(150,-100)
+robot.turn(45)
 robot.straight(-67)
-right_attach_motor.run_angle(150,40)
+right_attach_motor.run_angle(150,-40)
 robot.straight(150)
 robot.straight(-167)
 right_attach_motor.run_angle(150,100)
 # robot.turn(-45)
 # robot.straight(200)
-robot.turn(-30)
+robot.turn(-40)
 robot.straight(500)
 robot.turn(20)
 robot.straight(670)
+#hello

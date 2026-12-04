@@ -40,3 +40,4 @@ robot.straight(-1000)
 # robot.straight(-20)
 # right_attach_motor.run_angle(150, 55)
 # robot.straight(30)
+#hellooooooooooooooooooooooooooooooooooo
