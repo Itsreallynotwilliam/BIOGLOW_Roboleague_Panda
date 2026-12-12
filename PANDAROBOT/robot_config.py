@@ -8,15 +8,15 @@ from pybricks.tools import wait, StopWatch, multitask, run_task
 hub = PrimeHub()                                              #setting the hub to PrimeHub
 
 # ---------------- MAHORAGA ----------------
+
+# ---------------- MAHORAGA ----------------
 # left_motor = Motor(Port.A, Direction.COUNTERCLOCKWISE)        #Left Motor
 # right_motor = Motor(Port.D)                                   #Right Motor 
 # right_attach_motor = Motor(Port.F)
 # left_attach_motor = Motor(Port.B)
 # color_sensor = ColorSensor(Port.E)
-# ---------------- MAHORAGA ----------------
 
-
-# ----------------- PANDA -----------------
+#----------------- PANDA -----------------
 left_motor = Motor(Port.D, Direction.COUNTERCLOCKWISE)        #Left Motor
 right_motor = Motor(Port.F)                                   #Right Motor 
 right_attach_motor = Motor(Port.E)

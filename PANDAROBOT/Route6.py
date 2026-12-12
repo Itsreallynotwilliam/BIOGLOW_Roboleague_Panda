@@ -1,94 +1,56 @@
+# --------------------- IMPORTS ----------------------
 from robot_config import *
 from robot_PID import *
 from robot_util import *
-
-
-
-
+from pybricks.tools import run_task, multitask, wait
 # ------------------- MAIN PROGRAM -------------------
 
+#
+async def main():
+    await multitask(drive_straight_pid(350, 400),
+                    move_attachments_up())
 
-# drive_straight_pid(500, 200)
-whiteout(250)
-robot.straight(-85)
-left_attach_motor.run_angle(200,100)
-robot.turn(-10)
-left_attach_motor.run_angle(400,74) #ports or off -45 its up and 45 is down mr william pls fix it
-robot.straight(-14)
-left_attach_motor.run_angle(200,-20)
-robot.turn(-3)
-wait(1000)
-robot.straight(20)
-wait(250)
-robot.straight(10)
-left_attach_motor.run_angle(10,-50) #lifting solar panel
-# left_attach_motor.run_angle(300,-60)
-run_attachment_until_stall(left_attach_motor,-200)
-robot.straight(-90)
-# left_attach_motor.run_angle(300,-90)
-robot.turn(90)
+    await drive_straight_pid(-15, 200)
+    await left_attach_motor.run_angle(200, 100) #trash can
+    await robot.turn(-10)
+    await left_attach_motor.run_angle(400, 74)
+    await robot.straight(-14)
+    await left_attach_motor.run_angle(200, -20)
+    await robot.turn(-3)
+    await wait(1000)
+    await robot.straight(30)
+    await wait(250)
+    await robot.straight(10)
 
+    # Lifting solar panel
+    await left_attach_motor.run_angle(10, -50)
+    # await left_attach_motor.run_angle(300, -60)
 
-robot.straight(580) #to mushroom
-robot.turn(-5)
-left_attach_motor.run_angle(300,140) #
-robot.turn(24)
-robot.straight(20)
-left_attach_motor.run_angle(450,-140)
-run_attachment_until_stall(left_attach_motor,-500)
-robot.straight(20)
-# right_attach_motor.run_angle(300,-120)
+    await run_attachment_until_stall(left_attach_motor, -200)
+    await robot.straight(-90)
+    # await left_attach_motor.run_angle(300, -90)
+    await robot.turn(95)
 
+    # To mushroom
+    await robot.straight(580)
+    await robot.turn(-5)
+    await left_attach_motor.run_angle(300, 150)
+    await robot.turn(24)
+    await robot.straight(20)
+    await left_attach_motor.run_angle(450, -140)
+    await run_attachment_until_stall(left_attach_motor, -500)
+    await robot.straight(20)
+    await robot.turn(80)
+    await run_attachment_until_stall(left_attach_motor, 500)
+    await drive_straight_pid(110, 300)
 
+    # Forest elder tree stick up
+    await left_attach_motor.run_angle(500, -180)
 
-
-robot.settings( ## Adjusting speed to be faster
-straight_speed = 400,
-straight_acceleration=750,
-turn_acceleration=250,
-turn_rate=750,
-)
-
-
-robot.turn(70)
-left_attach_motor.run_angle(250,160)
-robot.straight(110)
-left_attach_motor.run_angle(500,-180) #forest elder tree stick up
-
-
-robot.turn(-43)
-robot.straight(100)
-right_attach_motor.run_angle(250,-180)
-robot.straight(-200)
+    await robot.turn(-50) #Turning to drop seeds
+    await robot.straight(100)
+    await right_attach_motor.run_angle(250, -180)
+    await robot.straight(-200)
 
 
-# robot.turn(-20) ## turn and go back
-# robot.straight(-650)
-# robot.turn(15)
-# left_attach_motor.run_angle(300,-40)
-# robot.straight(26)
-# robot.turn(25)
-# robot.straight(-100)
-# robot.turn(-5)
-# robot.settings(
-# straight_speed = 1000,
-# straight_acceleration=1525,
-# turn_acceleration=150,
-# turn_rate=750,
-# )
-# robot.straight(-200)
-# robot.straight(700)
-# robot.turn
-# robot.turn(-65)
-# robot.straight(380)
-# robot.turn(85)
-# robot.straight(-20)
-# robot.settings(
-# straight_speed = 200,
-# straight_acceleration=750,
-# turn_acceleration=150,
-# turn_rate=750,
-# )
-# robot.turn(15)
-#robot.straight(500)
-#hello
+run_task(main())

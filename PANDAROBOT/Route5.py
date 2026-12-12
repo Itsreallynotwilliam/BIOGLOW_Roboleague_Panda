@@ -1,120 +1,77 @@
 from robot_config import *
 from robot_PID import *
 from robot_util import *
+from pybricks.tools import run_task, multitask, wait
 
 
-# Pushing the red thing to raise the drone
-whiteout(500)
-# run_task( mtk(robot.straight(470),right_attach_motor.run_angle(100, 100) ) )
-robot.straight(470)
-# run_attachment_until_stall(right_attach_motor,360)
+async def move_attachment():
+    await run_attachment_until_stall(left_attach_motor, -200)
+    await run_attachment_until_stall(right_attach_motor, 200)
 
-# add code to stall
-robot.straight(-50)
-robot.straight(30)
-robot.turn(-65)
-robot.settings(
-    straight_speed = 400,
-    straight_acceleration=400,
-    turn_acceleration = 200,
-    turn_rate=400,
-)
-robot.turn(10)
-robot.straight(50)
-robot.turn(-7)
-robot.settings(
-    straight_speed = 400,
-    straight_acceleration = 400,
-    turn_acceleration=300,
-    turn_rate = 300,
-)
-robot.turn(-30)
-robot.straight(30)
-robot.turn(-70)
-robot.turn(67)
-robot.straight(-180) #moving out from M1
-robot.turn(-90)
-robot.straight(-167)
+# ------------------- MAIN PROGRAM -------------------
 
+async def main():
+    # Pushing the red thing to raise the drone
+    await whiteout(300)
+    await multitask(drive_straight_pid(425, 300), move_attachment()) 
 
-# robot.straight(30)
-# robot.turn(-5)
-# robot.straight(5)
-# robot.turn(-30)
+    # Add code to stall
+    await robot.turn(-65)
 
-# robot.straight(20)
-# robot.turn(30)
+    await robot.turn(10)
+    await drive_straight_pid(65,400)
+    await robot.turn(-7)
 
+    await robot.turn(-30)
+    await drive_straight_pid(30,400)
+    await robot.turn(-70)
+    await robot.turn(60)
 
-# robot.turn(-50)
-# robot.straight(200)
-# robot.turn(7)
-# robot.straight(150)
+    await wait(1000)
 
-#The buckwheat and going to R base
-robot.straight(300)
-robot.turn(60)
-# robot.turn(20)
-# robot.turn(-90)
-# robot.straight(10)
-# robot.straight(90)
-robot.straight(150)
-left_attach_motor.run_angle(267,140)
-robot.straight(-60)
-left_attach_motor.run_angle(150,-150)
-robot.straight(-10)
-left_attach_motor.run_angle(150,-17)
-#finishes mission 13 (arm comes back up)
+    await robot.straight(-180)  # Moving out from M1
+    await robot.turn(-90)
+    await robot.straight(-167)
 
-robot.turn(30)
-robot.straight(180)
-# robot.turn(15) #just changed from 25
-robot.turn(-20)
+    # The buckwheat and going to R base
 
-robot.straight(50)
-left_attach_motor.run_angle(150,167)
+    await robot.straight(300)
+    await robot.turn(45)
+    hub.light.on(Color.ORANGE)
+
+    await robot.straight(140) #to buckwheat
+    await left_attach_motor.run_angle(240, 140)
+    await robot.straight(-60)
+    await left_attach_motor.run_angle(150, -150)
+    await multitask(drive_straight_pid(-10,400),move_attachments_up())
+    hub.light.on(Color.ORANGE)
+
+    # # Finishes mission 13 (arm comes back up)
+
+    await robot.turn(50)
+    await drive_straight_pid(250,400)
 
 
-# robot.straight(110)
-robot.turn(8)
-robot.straight(110)#changed from 120
-left_attach_motor.run_angle(50,-100)#does seed (comes back up)
-robot.turn(-67)
-robot.straight(400)
+    await robot.turn(-23)
 
-robot.turn(15)
+    await drive_straight_pid(110,600)
+    await robot.turn(-50)
+    await drive_straight_pid(400,600)
+    await robot.turn(25)
+    await drive_straight_pid(240,300) #pushing in ant
 
-robot.settings(
-    straight_speed = 200,
-    straight_acceleration = 200,
-    turn_acceleration = 200,
-    turn_rate=300,
-)
+    await drive_straight_pid(-100,500)
+    await robot.turn(120)
+    await drive_straight_pid(-200,500)
+    await robot.turn(30)
+    await drive_straight_pid(400,300) #pushing into mission
+    homespeed = 1000
 
-robot.straight(300)
-# whiteout(200)
+    await drive_straight_pid(-100,homespeed)
+    await robot.turn(-45)
+    await drive_straight_pid(300,homespeed)
+    await robot.turn(45)
+    await drive_straight_pid(1000,homespeed)
 
 
-robot.settings(
-    straight_speed = 400,
-    straight_acceleration=400,
-    turn_acceleration=200,
-    turn_rate=300,
-)
-
-robot.straight(-67)
-robot.turn(50)
-right_attach_motor.run_angle(150,-100)
-robot.turn(45)
-robot.straight(-67)
-right_attach_motor.run_angle(150,-40)
-robot.straight(150)
-robot.straight(-167)
-right_attach_motor.run_angle(150,100)
-# robot.turn(-45)
-# robot.straight(200)
-robot.turn(-40)
-robot.straight(500)
-robot.turn(20)
-robot.straight(670)
-#hello
+run_task(main())

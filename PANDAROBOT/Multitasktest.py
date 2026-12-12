@@ -8,16 +8,14 @@ async def run_attachment_until_stall(motor,speed):
         wait(10)
     motor.stop()
 
-
-
 # Runs the provided coroutines
 # Needs to defined as an async function to be passed as argument for run_task()
 async def mtk(task1, task2):
     await multitask(task1(), task2())
 
 async def move_attachment():
-    await right_attach_motor.run_angle(500, -500)
-    await right_attach_motor.run_angle(500, 500)
+    await right_attach_motor.run_angle(200, 200)
+    await right_attach_motor.run_angle(200, -200)
 
 async def go_straight():
     await robot.straight(500)
